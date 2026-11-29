@@ -31,12 +31,3 @@ This release does not connect a wallet, request seed phrases/private keys, sign 
 or execute real-money trades. GeckoTerminal's public feed can be delayed or rate-limited.
 Pool age and DEX are not proof of Pump.fun graduation or migration. Migration is labeled
 unverified unless an authoritative source confirms it.
-
-## Deploy on Railway
-1. New Project → Deploy from GitHub repo → `lazmak26-web/Rey`.
-2. Railway detects Python and runs `railway.json`'s start command (binds to `$PORT`).
-3. Settings → Networking → Generate Domain.
-4. Optional: add a Volume mounted at `/data` and set `DATABASE_PATH=/data/crez_trench.db`
-   so the SQLite portfolio survives redeploys.
-
-Environment variables: `DATABASE_PATH`, `STARTING_BALANCE_SOL` (default 10), `SCAN_INTERVAL` (default 30s).

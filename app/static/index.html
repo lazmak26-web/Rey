@@ -1,9 +1,84 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CREZ TRENCH AI</title><link rel="stylesheet" href="/static/style.css"></head><body><main>
-<header><div><small>SOLANA MARKET INTELLIGENCE</small><h1>CREZ <b>TRENCH AI</b></h1><p>Live discovery · token analysis · real SOL execution</p></div><div id="connection">Connecting…</div></header>
-<section class="stats"><article>Wallet balance<strong id="balance">—</strong><small>SOL</small></article><article>Open positions<strong id="count">—</strong></article><article>Realized PnL<strong id="pnl">—</strong><small>SOL</small></article><article>Pairs scanned<strong id="pairsCount">—</strong></article></section>
-<div class="bar"><div><h2>Market scanner</h2><small id="last">Waiting for scan</small></div><div><button onclick="scanNow()">Scan now</button><button class="green" id="auto" onclick="toggleAuto()">Auto trade: OFF</button></div></div>
-<section class="panel scroll"><table><thead><tr><th>Pair</th><th>Stage</th><th>Score</th><th>Price USD</th><th>Liquidity</th><th>24h volume</th><th>Buy pressure</th><th>Age</th><th>Links</th></tr></thead><tbody id="rows"><tr><td colspan="9">Loading…</td></tr></tbody></table></section>
-<div class="columns"><section class="panel"><h2>Open positions <small>LIVE</small></h2><div id="positions">None</div></section><section class="panel"><h2>Strategy settings</h2><form id="form">
-<label>Position size SOL<input name="position_size_sol" type="number" step=".01"></label><label>Max positions<input name="max_positions" type="number"></label><label>Minimum score<input name="min_score" type="number"></label><label>Minimum liquidity USD<input name="min_liquidity_usd" type="number"></label><label>Minimum 24h volume USD<input name="min_volume_24h_usd" type="number"></label><label>Stop loss %<input name="stop_loss_pct" type="number"></label><label>Take profit %<input name="take_profit_pct" type="number"></label><label>Max hold minutes<input name="max_hold_minutes" type="number"></label><button>Save settings</button></form></section></div>
-<section class="panel scroll"><h2>Recent closed trades</h2><table><thead><tr><th>Token</th><th>Entry</th><th>Exit</th><th>PnL SOL</th><th>Reason</th><th>Closed</th></tr></thead><tbody id="trades"></tbody></table></section>
-<footer>GeckoTerminal public market data · migration status unverified · REAL SOL EXECUTION via Jupiter v6 · wallet: <span id="wallet">—</span></footer></main><script src="/static/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CREZ TRENCH AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Solana Web3 & Phantom SDK -->
+    <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
+</head>
+<body>
+<main>
+    <header>
+        <div class="header-left">
+            <small>SOLANA MARKET INTELLIGENCE</small>
+            <h1>CREZ <b>TRENCH AI</b></h1>
+        </div>
+        <div class="header-right">
+            <div class="stats-mini">
+                <span>Wallet: <b id="balance">—</b> SOL</span>
+                <span>PnL: <b id="pnl">—</b> SOL</span>
+            </div>
+            <button id="connect-wallet" class="phantom-btn">Connect Phantom</button>
+        </div>
+    </header>
+
+    <div class="controls">
+        <button onclick="scanNow()" class="btn-scan">Scan Now</button>
+        <button id="auto" onclick="toggleAuto()" class="btn-auto">Auto Trade: OFF</button>
+        <span id="last">Waiting for scan...</span>
+    </div>
+
+    <!-- 3 Column Layout -->
+    <div class="trench-grid">
+        
+        <!-- COLUMN 1: NEW PAIRS -->
+        <div class="column">
+            <div class="col-header">
+                <h2>New Pairs</h2>
+            </div>
+            <div class="col-content" id="col-new"></div>
+        </div>
+
+        <!-- COLUMN 2: FINAL STRETCH -->
+        <div class="column">
+            <div class="col-header">
+                <h2>Final Stretch %</h2>
+            </div>
+            <div class="col-content" id="col-final">
+                <div class="empty-state">No tokens match the current filters</div>
+            </div>
+        </div>
+
+        <!-- COLUMN 3: MIGRATED -->
+        <div class="column">
+            <div class="col-header">
+                <h2>Migrated</h2>
+            </div>
+            <div class="col-content" id="col-migrated"></div>
+        </div>
+
+    </div>
+
+    <div class="bottom-panel">
+        <section class="panel">
+            <h3>Open Positions</h3>
+            <div id="positions">None</div>
+        </section>
+        <section class="panel">
+            <h3>Strategy Settings</h3>
+            <form id="form">
+                <label>Position Size SOL<input name="position_size_sol" type="number" step=".01"></label>
+                <label>Max Positions<input name="max_positions" type="number"></label>
+                <label>Stop Loss %<input name="stop_loss_pct" type="number"></label>
+                <label>Take Profit %<input name="take_profit_pct" type="number"></label>
+                <label>Max Hold Mins<input name="max_hold_minutes" type="number"></label>
+                <button>Save</button>
+            </form>
+        </section>
+    </div>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
